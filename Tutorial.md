@@ -2,11 +2,25 @@
 
 
 ## Overview
+For My Semester Project, The Area of Focus I had, was with Google Fit, up until, I realized that Google Fit API's will be deprecated in 2026. Along With that as of May 1, 2024 Developers were no Longer Able to sign Up to use these APIs for any published apps. Welcome Google Health Connect
 
-The Google Health Connect is the New API that is Replacing the Google Fit API, and it's functionality for the Upcoming Year. Due for to this Reason The Google Fit API is no longer available for further use. In order to use the Data, that I wanted for my app (Steps, Miles, Sleep) I had to use Google Health Connect API.
+Google Health Connect is the New API that is Replacing the Google Fit API, and it's functionality for the Upcoming Year. Google Health Connect Plans On implementing a lot of the Same, Such as Read and Write Fitness Data. Track your Health Activities. It has data, on Users Activity, Body Measurments, Nutrition, Wellness, and So Much More. Along with that Health Connect is able to extend to is use to reading and Write Basic Medical Records Data. The Medical Records API part is still in the early phase so they are Marked as Experimental but it would be able to hold data such as Lab Results, and/or Vaccines Info. 
+
+Throughout My App My Big Focus was on access the Users Sleep, Steps, and Miles Walked Data, and use that as a currency in a game the incentivies healthy Activity. 
+
+<img width="145" height="158" alt="Screenshot 2025-12-05 at 6 52 14 PM" src="https://github.com/user-attachments/assets/bbd79522-ba34-4aad-9050-b65d6c611060" /> 
+<img width="148" height="156" alt="Screenshot 2025-12-05 at 6 52 20 PM" src="https://github.com/user-attachments/assets/1f76954e-4f7c-477d-9f3b-5377276d2c24" />
+
+<img width="146" height="154" alt="Screenshot 2025-12-05 at 6 52 25 PM" src="https://github.com/user-attachments/assets/7689c54c-e9a5-4fa7-9813-b53ad01010b8" />
+
+Into Google Health Connect API, aims to give you the oppurtunity to use Users Medical and Health Data, to create experiences, that benefit both you and them in positive ways.
+
+<img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/1b4f4f44-af7b-4c4b-9174-ee0e16c5bffd" />
 
 
 ## Getting Started
+
+
 
 ## Instructions
 
