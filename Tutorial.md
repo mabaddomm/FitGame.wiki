@@ -43,7 +43,33 @@ You will need API 34+ or Higher
 **Android Gradle Version:**
 - 8.5+
 
-In Summary whatever the Latest Stable Release of Android Studio give you the best experience when trying to Use the Android Studio Connect API. However, there are still some older versions, that are capable, but the experience may differ
+**Dependencies**
+The Following Is the Dependency of the current verision of the Health connect API
+
+```Kotlin
+dependencies {
+  ...
+  implementation "androidx.health.connect:connect-client:1.2.0-alpha02"
+  ...
+}
+```
+This is the One I Used in My App However.
+
+```Kotlin
+dependencies {
+  ...
+  implementation "androidx.health.connect:connect-client:1.1.0"
+  ...
+}
+
+```
+
+In Summary whatever the Latest Stable Release of Android Studio give you the best experience when trying to Use the Android Studio Connect API. However, there are still some older versions, that are capable, but the experience may differ.
+
+Below is a Video as Well that will help Give you a Brief Introduction to what Health Connect is, and also some starter coder. However some of the Code, I will go Over in the Following Instructions. But Do watch, as It will give small explanation, to getting started with the API as well. 
+
+https://www.youtube.com/watch?v=k4kX3wQ0U6Q
+
 
 ## Instructions
 
