@@ -73,6 +73,201 @@ https://www.youtube.com/watch?v=k4kX3wQ0U6Q
 
 ## Instructions
 
+Now we will begin to go over the code you will need to include to Use the Health Connect API. First though Make sure you include the dependencies into your Gradle that we talked about, in the Getting Started Section. 
+
+**Depedencies:**  We Did that Already in Getting Started : )
+
+**Permissions PT 1:**
+
+We Need to get the users Permissions in order to be able to use the Data. This Is Normal as the Data the API uses can be considered very sensitive, and personal especially with handling Data such Medical Records. However its good standard to only get permissions that you are using. That way If anything bad were to happen to your app, you cannot be blamed for data, that users didn't know was being used. 
+
+We cannot get permission though without Declaring them. The Code below is what you need to include to specify what permissions you will need to ask later throughout the usage of your app. 
+
+The Beloiw Codes Goes into your AndroidManifest.xml .
+```
+//Permissoins
+ <uses-permission android:name="android.permission.health.READ_STEPS"/>
+    <uses-permission android:name="android.permission.health.READ_SLEEP"/>
+    <uses-permission android:name="android.permission.health.READ_DISTANCE"/>
+
+//Makes the Pop Up For Permssions
+    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+        <intent>
+            <action android:name="androidx.health.connect.action.REQUEST_PERMISSIONS" />
+        </intent>
+    </queries>
+```
+The First part of my code above specifies the specific data you want.
+The Second Part Handles the Connection to the Google Health Connection App, so you don't have to. I tied it to a button so that it when you press the button brings to "Pop Up" or "Redirect".  If include the second part then you don't have to worry about handling any of the "Redirect" Logic. Then the User Select What Permissions they will let you Use.
+
+**Health Connect Client:**
+
+You will need a HealthConnectClient. It is what allows the app to use the datastore for the Health Connect App. This will you don't worry about managing any of the connections.
+
+The Second Part of the Code From Above has one of the queries that handles this though already. That is this line: 
+
+```
+<queries>
+    <package android:name="com.google.android.apps.healthdata" />
+</queries>
+``` 
+
+I just included above just to Keep things that were in the AndroidManifest all together and for readability. 
+
+However in your apps you will need to check if Health Connect is Installed. Then you will be able to obtain a HealthConnectClient. Below is the function I used check the avalibility of the Health Connect Client. I choose to handle of this a file of its Owned named HealthDataManager. 
+
+You will See below that my functions Has Logs. This is not Necessary For fuctionality. However it's a Way to Debug your code, as you can read in your Log Cat What errors may be occuring, if you code isn't working. I would definitly recommed using it if you are debugging code that uses API's Just in Genera;
+
+```
+val client: HealthConnectClient? = initHealthConnectClient(context)
+
+    private fun initHealthConnectClient(context: Context): HealthConnectClient? {
+        return when (HealthConnectClient.getSdkStatus(context)) {
+            HealthConnectClient.SDK_AVAILABLE -> {
+                Log.i(TAG, "Health Connect SDK is available")
+                HealthConnectClient.getOrCreate(context)
+            }
+            HealthConnectClient.SDK_UNAVAILABLE -> {
+                Log.e(TAG, "Health Connect is not supported on this device")
+                null
+            }
+            else -> {
+                Log.w(TAG, "Health Connect status is not SDK_AVAILABLE. May need installation or update.")
+                null
+            }
+        }
+    }
+```
+
+Here is Code that The Docs use though as well for reference. If I am being Honest though the Code isn't the nicest to use for debuging or just functional use. I would only use it as a starting point for getting an instance of the HealthConnectClient
+
+```val availabilityStatus = HealthConnectClient.getSdkStatus(context, providerPackageName)
+if (availabilityStatus == HealthConnectClient.SDK_UNAVAILABLE) {
+  return // early return as there is no viable integration
+}
+if (availabilityStatus == HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED) {
+  // Optionally redirect to package installer to find a provider, for example:
+  val uriString = "market://details?id=$providerPackageName&url=healthconnect%3A%2F%2Fonboarding"
+  context.startActivity(
+    Intent(Intent.ACTION_VIEW).apply {
+      setPackage("com.android.vending")
+      data = Uri.parse(uriString)
+      putExtra("overlay", true)
+      putExtra("callerId", context.packageName)
+    }
+  )
+  return
+}
+val healthConnectClient = HealthConnectClient.getOrCreate(context)
+// Issue operations with healthConnectClient
+```
+
+**Permissions PT 2** 
+Now it is time to Request Permission from the User. The way Android studio has it work is that you must allow users to grant or deny permissions at any time. 
+
+```
+val REQUIRED_PERMISSIONS = setOf(
+    HealthPermission.getReadPermission(StepsRecord::class),
+    HealthPermission.getReadPermission(DistanceRecord::class),
+    HealthPermission.getReadPermission(SleepSessionRecord::class),
+)
+```
+Its very simple, and just uses that permissions you already added into your Manifest. If you get an Error here, the first thing to do would be to Check the Manifest. Now Above just has Read Permissions. Thankfully though the docs prived an example of what it would look like if you needed both: 
+
+```
+// Create a set of permissions for required data types
+val PERMISSIONS =
+    setOf(
+  HealthPermission.getReadPermission(HeartRateRecord::class),
+  HealthPermission.getWritePermission(HeartRateRecord::class),
+  HealthPermission.getReadPermission(StepsRecord::class),
+  HealthPermission.getWritePermission(StepsRecord::class)
+)
+```
+
+* This Function below is not needed but can be good for debug. I made this function to see if all of my permissions were granted or if one or more weren't. I implemneted this function into my button as well as my app needed all the permissions to able to display the information I wanted. I was having Errors as well So the Log.e Helped let me know what step things may have been going wrong
+
+```
+suspend fun hasAllPermissions(): Boolean {
+        val client = client ?: return false
+        return try {
+            val granted = client.permissionController.getGrantedPermissions()
+            granted.containsAll(REQUIRED_PERMISSIONS)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to check permissions", e)
+            false
+        }
+    }
+```
+
+**Reading and Writing Data**
+When it comes to reading or writing data, it gets a little more simplar as you functions begin to look like code you may have had experience with already.
+
+For My App I only read Data. If you want a better Idea on How I did I would check my GitHub Repo and Find the HealthDataManager.kt file. I only say this I read all of my Data at once in one singular Function. But for a tutorial It may be better if I just show it reading one value at a time. The big thing is you need to use readRecords. The syntax is similar to calling data from API's Using Javascript. 
+
+```
+suspend fun readHeartRateByTimeRange(
+    healthConnectClient: HealthConnectClient,
+    startTime: Instant,
+    endTime: Instant
+) {
+    try {
+        val response = healthConnectClient.readRecords(
+            ReadRecordsRequest(
+                HeartRateRecord::class,
+                timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
+            )
+        )
+        for (record in response.records) {
+            // Process each record
+        }
+    } catch (e: Exception) {
+        // Run error handling here
+    }
+}
+```
+
+I did not write data however, it is a common usuage that apps that utilize the Health Connect API may want. You will want to structure that data into a record.The you can uses Insert Records.
+
+```
+val stepsRecord = StepsRecord(
+    count = 120,
+    startTime = START_TIME,
+    endTime = END_TIME,
+    startZoneOffset = START_ZONE_OFFSET,
+    endZoneOffset = END_ZONE_OFFSET,
+)
+
+suspend fun insertSteps(healthConnectClient: HealthConnectClient) {
+    val endTime = Instant.now()
+    val startTime = endTime.minus(Duration.ofMinutes(15))
+    try {
+        val stepsRecord = StepsRecord(
+            count = 120,
+            startTime = startTime,
+            endTime = endTime,
+            startZoneOffset = ZoneOffset.UTC,
+            endZoneOffset = ZoneOffset.UTC,
+            metadata = Metadata.autoRecorded(
+                device = Device(type = Device.TYPE_WATCH)
+            ),
+        )
+        healthConnectClient.insertRecords(listOf(stepsRecord))
+    } catch (e: Exception) {
+        // Run error handling here
+    }
+}
+```
+
+Below Is a Tutorial Though to explain the Writing Data, as it will likely give you a better idea of what to do, as didn't use the Write Data Feature in my Application. It includes ways for reading Agrregate Data as well.
+
+https://www.youtube.com/watch?v=NAx7Gv_Hk7E
+
+
+
+
+
 ## Conclusions
 
 ## Other Resources to See
