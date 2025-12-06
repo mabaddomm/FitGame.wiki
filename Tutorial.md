@@ -20,7 +20,30 @@ Into Google Health Connect API, aims to give you the oppurtunity to use Users Me
 
 ## Getting Started
 
+When it comes to getting started developing Mobile Applications with the Google health Connect API, We need some basic things first, before we begin coding.
 
+**IDE:**
+The Best IDE to make Mobile Apps would have to Be Android Studio. Below are Versions that support Health Connect API. 
+
+- Android Studio Narwhal Feature Drop (What I used)
+- Android Studio Koala Feature Drop 
+- Android Studio Meerkat 
+- Android Studio Otter 
+
+**JDK:**
+When it Comes to the JDK that you would need, JDK's 11, 17, and 21 Are the best ones To Use
+
+**SDK:**
+You will need API 34+ or Higher
+
+**Language Versions:**
+- Java 17+  or
+- Kotlin 1.9+
+
+**Android Gradle Version:**
+- 8.5+
+
+In Summary whatever the Latest Stable Release of Android Studio give you the best experience when trying to Use the Android Studio Connect API. However, there are still some older versions, that are capable, but the experience may differ
 
 ## Instructions
 
