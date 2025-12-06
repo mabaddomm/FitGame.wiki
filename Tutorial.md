@@ -13,7 +13,7 @@ Throughout My App My Big Focus was on access the Users Sleep, Steps, and Miles W
 
 <img width="146" height="154" alt="Screenshot 2025-12-05 at 6 52 25 PM" src="https://github.com/user-attachments/assets/7689c54c-e9a5-4fa7-9813-b53ad01010b8" />
 
-Into Google Health Connect API, aims to give you the oppurtunity to use Users Medical and Health Data, to create experiences, that benefit both you and them in positive ways.
+In total Google Health Connect API, aims to give you the oppurtunity to use Users Medical and Health Data, to create experiences, that benefit both you and them in positive ways.
 
 <img width="225" height="225" alt="image" src="https://github.com/user-attachments/assets/1b4f4f44-af7b-4c4b-9174-ee0e16c5bffd" />
 
@@ -264,10 +264,40 @@ Below Is a Tutorial Though to explain the Writing Data, as it will likely give y
 
 https://www.youtube.com/watch?v=NAx7Gv_Hk7E
 
+*Last Thoughts 
+The Above Code should help you get started with Incorporating the Health Connect API into your code. What you do with it now is limitless. 
 
-
-
+For my app, once again, I just used a button to ensure I get the permission I wanted. The button just called my function that Gets alls the permission by opening the Permission on Google Health Connect App. I recommend storing them though into variable inside of other variables in your view model. It is easier to call those variables, then going through the process of reading the variable again each time you may need it. 
 
 ## Conclusions
 
+In total before every think of where to put the data into your app its best to: 
+
+- Ensure You Update the Dependecies
+- Update the Manifest to include what permission you will need to call
+- Handle how to get an Instance of the HealthConnectClient
+- Have functions to read or write your data
+
+* Use Logs to your advantage they will save you so much time when it comes to debugging. 
+
+* Laslty I would use the Latest Stable verision of Health Connect. The System is still new, and so using Experimental Features can lead to things be inconsistent or different for you app later down he line. This could potential make development very hard so I recommend using the Stable Version over the New Version
+
+If you want to see how I implemented the code in my project here is a link to the GitHub Page: 
+
+https://github.com/mabaddomm/FitGame
+
 ## Other Resources to See
+[Android Studio Healtch Connect Docs](https://developer.android.com/health-and-fitness/health-connect/get-started)
+
+[Docs with Health Connect Data Types](https://developer.android.com/health-and-fitness/health-connect/data-types?jetpack=alpha10plus)
+
+This Below Example Give you an Idea of how to use more than just three bits of data. May Be useful If you want to see a wider Variety Of Data Being Used. It provides good code and Explanations: 
+
+[Excersise Data Article](https://medium.com/@yusufyildiz0441/integrating-healthconnect-to-access-exercise-data-in-mobile-apps-2ee91f500fac)
+
+This Video Goes Over How to handle Permission with Android Health Connect
+
+[Permissions Video](https://www.youtube.com/watch?v=C2I4OymO3S4)
+
+Lasltly One of My Favorite Resources is Stack OverFlow. Here is a Page with questions about Health Connect. If you need help you can ask others on here. This link just has new question but you can search if anyone has had problems that you may be experience as well
+[Stack OverFlow Health Connect Questions](https://stackoverflow.com/questions/tagged/healthconnect?tab=Newest)
